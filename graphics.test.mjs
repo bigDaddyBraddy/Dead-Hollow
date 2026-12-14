@@ -7,7 +7,7 @@ const browser = await chromium.launch({
     process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu"] : [],
 });
 const url = new URL(
-  "v1.1.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
+  "v1.2.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
   import.meta.url,
 );
 try {
@@ -25,8 +25,8 @@ try {
   page.setDefaultTimeout(12000);
   await page.goto(url.href);
   await page.waitForFunction(() => ready && !backup && loadedMaps === 12);
-  assert.match(await page.title(), /^v1\.1\.0/);
-  assert.equal(await page.locator(".kicker b").innerText(), "v1.1.0");
+  assert.match(await page.title(), /^v1\.2\.0/);
+  assert.equal(await page.locator(".kicker b").innerText(), "v1.2.0");
   await page.click("#openGraphics");
 
   const state = () =>

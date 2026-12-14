@@ -24,7 +24,7 @@ try {
       window.requestAnimationFrame = () => 0;
     });
     const url = new URL(
-      version === "Fast" ? "v1.0.0-Dead-Hollow-IX-Downpour-RT-Fast.html" : "v1.1.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
+      version === "Fast" ? "v1.0.0-Dead-Hollow-IX-Downpour-RT-Fast.html" : "v1.2.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
       import.meta.url,
     );
     // Match the original RGB canvas in the baseline's post-process copy on Chromium.
