@@ -1,11 +1,12 @@
 # Dead Hollow IX — Downpour RT
 
-**[v1.2.0 · Optimized](v1.2.0-Dead-Hollow-IX-Downpour-RT-Optimized.html)** is the current playable build. Download the raw HTML file and open it in a desktop browser. All game assets are embedded. No server or installation is needed to play.
+**[v1.3.0 · Optimized](v1.3.0-Dead-Hollow-IX-Downpour-RT-Optimized.html)** is the current playable build. Download the raw HTML file and open it in a desktop browser. All game assets are embedded. No server or installation is needed to play.
 
 The title and menu show the build number. **Save HTML** exports the game with its version prefix. Existing downloads stay on their original version.
 
 ## Versions
 
+- **v1.3.0** rebuilds the undead and Amos with sculpted, smooth-shaded models. Faces have brows, eye sockets, noses, jaws and teeth. Bodies are shaped from muscle profiles, with layered coats, waistcoats, boots and jointed fingers. Each undead type now has its own silhouette. Detail drops with distance, so the triangle count stays near v1.2.0's.
 - **v1.2.0** shows a run summary after death with your final round, kills, survival time, remaining points and personal best. Choose Play Again to restart or Main Menu to change settings. Escape also returns to the menu.
 - **v1.1.0** adds faster rendering and navigation, graphics presets, ray tracing controls, a frame limiter and an FPS display. Try Performance or Minimum on slower hardware.
 - **[v1.0.0 · Fast](v1.0.0-Dead-Hollow-IX-Downpour-RT-Fast.html)** is the unchanged original baseline. The version prefix was added to its filename only.
