@@ -9,7 +9,7 @@ try {
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   await page.addInitScript(() => { window.requestAnimationFrame = () => 0; });
-  await page.goto(new URL("v1.5.0-Dead-Hollow-IX-Downpour-RT-Optimized.html", import.meta.url).href);
+  await page.goto(new URL("v1.6.0-Dead-Hollow-IX-Downpour-RT-Optimized.html", import.meta.url).href);
   await page.waitForFunction(() => ready && !backup && loadedMaps === 12, null, { polling: 100 });
   const cases = await page.evaluate(() => {
     let count = 0;

@@ -1,11 +1,12 @@
 # Dead Hollow IX — Downpour RT
 
-**[v1.5.0 · Optimized](v1.5.0-Dead-Hollow-IX-Downpour-RT-Optimized.html)** is the current playable build. Download the raw HTML file and open it in a desktop browser. All game assets are embedded. No server or installation is needed to play.
+**[v1.6.0 · Optimized](v1.6.0-Dead-Hollow-IX-Downpour-RT-Optimized.html)** is the current playable build. Download the raw HTML file and open it in a desktop browser. All game assets are embedded. No server or installation is needed to play.
 
 The title and menu show the build number. **Save HTML** exports the game with its version prefix. Existing downloads stay on their original version.
 
 ## Versions
 
+- **v1.6.0** matches steps to each character’s size and distance traveled to reduce sliding. Crawlers alternate hands and opposite feet. Seed pods now hang clear of sloping ground.
 - **v1.5.0** adds layered mesas, desert flowers, sagebrush and agaves around Blackwater. Canvas awnings ripple with the storm and stay still with reduced motion. Amos and the five undead types have distinct idle poses, shifting weight as they walk and easing to a stop.
 - **v1.4.0** brings [Painted Storm](ART_DIRECTION.md) to Blackwater. Violet storm clouds, warm lamps and broader painted surfaces carry through both WebGL lighting modes. Striped storefronts and a crooked clock tower frame the street. Amos wears gold, and each undead type has a distinct silhouette and palette. Walking and landing ease to rest, with camera bounce disabled when the system requests reduced motion.
 - **v1.3.0** rebuilds the undead and Amos with sculpted, smooth-shaded models. Faces have brows, eye sockets, noses, jaws and teeth. Bodies are shaped from muscle profiles, with layered coats, waistcoats, boots and jointed fingers. Each undead type now has its own silhouette. Detail drops with distance, so the triangle count stays near v1.2.0's.
@@ -27,6 +28,7 @@ npx playwright install chromium
 node graphics.test.mjs
 node death.test.mjs
 node animation.test.mjs
+node stride.test.mjs
 node benchmark.mjs
 ```
 

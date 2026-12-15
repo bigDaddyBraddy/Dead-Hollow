@@ -6,7 +6,7 @@ const browser = await chromium.launch({
     process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu"] : [],
 });
 const game = new URL(
-  "v1.5.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
+  "v1.6.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
   import.meta.url,
 );
 try {

@@ -7,7 +7,7 @@ const browser = await chromium.launch({
     process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu"] : [],
 });
 const url = new URL(
-  "v1.5.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
+  "v1.6.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
   import.meta.url,
 );
 try {
@@ -25,8 +25,8 @@ try {
   page.setDefaultTimeout(12000);
   await page.goto(url.href);
   await page.waitForFunction(() => ready && !backup && loadedMaps === 12);
-  assert.match(await page.title(), /^v1\.5\.0/);
-  assert.equal(await page.locator(".kicker b").innerText(), "v1.5.0");
+  assert.match(await page.title(), /^v1\.6\.0/);
+  assert.equal(await page.locator(".kicker b").innerText(), "v1.6.0");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   assert.ok(await page.evaluate(() => {
     advanceEyeMotion(1/60, .082, 0);
