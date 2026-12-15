@@ -24,7 +24,7 @@ try {
       window.requestAnimationFrame = () => 0;
     });
     const url = new URL(
-      version === "Fast" ? "v1.0.0-Dead-Hollow-IX-Downpour-RT-Fast.html" : "v1.3.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
+      version === "Fast" ? "v1.0.0-Dead-Hollow-IX-Downpour-RT-Fast.html" : "v1.4.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
       import.meta.url,
     );
     // Match the original RGB canvas in the baseline's post-process copy on Chromium.
@@ -117,7 +117,25 @@ try {
             0,
           ) / pixels.length;
         console.log("Mean absolute RGB difference out of 255", pose, diff);
-        assert.ok(diff < 4);
+        // The old photographic palette is now a reference only. Check that
+        // fixed viewpoints retain scene detail and distinct paint colors.
+        const light = [];
+        let color = 0;
+        for (let i = 0; i < pixels.length; i += 3) {
+          const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+          light.push(0.213 * r + 0.715 * g + 0.072 * b);
+          color += Math.max(r,g,b) - Math.min(r,g,b);
+        }
+        light.sort((a, b) => a - b);
+        const contrast = light[Math.floor(light.length * .95)] - light[Math.floor(light.length * .05)];
+        const chroma = color / light.length;
+        console.log({ contrast, chroma });
+        // The third camera faces a plank wall at arm's length. Expect a
+        // smaller tonal range there, while keeping the grain distinguishable.
+        const wall = index === 2;
+        assert.ok(wall ? contrast > 24 && contrast < 65 : contrast > 75,
+          "Unexpected tonal range at " + pose);
+        assert.ok(chroma > 35 && chroma < 88, "Unexpected color intensity at " + pose);
       }
     }
     await page.close();

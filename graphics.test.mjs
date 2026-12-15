@@ -7,7 +7,7 @@ const browser = await chromium.launch({
     process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu"] : [],
 });
 const url = new URL(
-  "v1.3.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
+  "v1.4.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
   import.meta.url,
 );
 try {
@@ -25,8 +25,22 @@ try {
   page.setDefaultTimeout(12000);
   await page.goto(url.href);
   await page.waitForFunction(() => ready && !backup && loadedMaps === 12);
-  assert.match(await page.title(), /^v1\.3\.0/);
-  assert.equal(await page.locator(".kicker b").innerText(), "v1.3.0");
+  assert.match(await page.title(), /^v1\.4\.0/);
+  assert.equal(await page.locator(".kicker b").innerText(), "v1.4.0");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.ok(await page.evaluate(() => {
+    advanceEyeMotion(1/60, .082, 0);
+    const moved = eyeMotion !== 0;
+    for (let i = 0; i < 60; i++) advanceEyeMotion(1/60, 0, 0);
+    return moved && eyeMotion === 0;
+  }), "Stride should settle when standing still");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(() => reduceStride.matches);
+  assert.equal(await page.evaluate(() => {
+    advanceEyeMotion(1/60, .1, -6);
+    return eyeMotion;
+  }), 0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.click("#openGraphics");
 
   const state = () =>
