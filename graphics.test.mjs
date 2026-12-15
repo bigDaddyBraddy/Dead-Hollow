@@ -7,7 +7,7 @@ const browser = await chromium.launch({
     process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu"] : [],
 });
 const url = new URL(
-  "v1.4.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
+  "v1.5.0-Dead-Hollow-IX-Downpour-RT-Optimized.html",
   import.meta.url,
 );
 try {
@@ -25,8 +25,8 @@ try {
   page.setDefaultTimeout(12000);
   await page.goto(url.href);
   await page.waitForFunction(() => ready && !backup && loadedMaps === 12);
-  assert.match(await page.title(), /^v1\.4\.0/);
-  assert.equal(await page.locator(".kicker b").innerText(), "v1.4.0");
+  assert.match(await page.title(), /^v1\.5\.0/);
+  assert.equal(await page.locator(".kicker b").innerText(), "v1.5.0");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   assert.ok(await page.evaluate(() => {
     advanceEyeMotion(1/60, .082, 0);
@@ -34,8 +34,21 @@ try {
     for (let i = 0; i < 60; i++) advanceEyeMotion(1/60, 0, 0);
     return moved && eyeMotion === 0;
   }), "Stride should settle when standing still");
+  assert.ok(await page.evaluate(() => {
+    for (const fps of [20, 30, 60, 144]) {
+      let gait = 1;
+      for (let i = 0; i < fps; i++) {
+        const next = blendGait(gait, 0, 1 / fps);
+        if (next > gait || next < 0 || (i === 0 && next === 0)) return false;
+        gait = next;
+      }
+      if (gait !== 0) return false;
+    }
+    return canvasWindStrength() > 0;
+  }), "Walk should ease to rest and canvas should move in normal mode");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForFunction(() => reduceStride.matches);
+  assert.equal(await page.evaluate(() => canvasWindStrength()), 0);
   assert.equal(await page.evaluate(() => {
     advanceEyeMotion(1/60, .1, -6);
     return eyeMotion;
